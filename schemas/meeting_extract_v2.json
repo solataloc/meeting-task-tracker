@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["meeting", "tasks", "decisions", "risks", "pending_confirmations"],
+  "properties": {
+    "meeting": {
+      "type": "object",
+      "required": ["topic", "date"],
+      "properties": {
+        "topic": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "participants": { "type": ["array", "null"], "items": { "type": "string" } }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "source_text"],
+        "properties": {
+          "title": { "type": "string" },
+          "action_type": { "enum": ["modify", "create", "test", "research", "follow_up", "other", null] },
+          "owner": { "type": ["string", "null"] },
+          "deadline_expr": { "type": ["string", "null"] },
+          "priority": { "enum": ["P0", "P1", "P2", null] },
+          "is_task": { "type": "boolean", "description": "该句是否为可执行任务（排除否定/取消语义）" },
+          "source_text": { "type": "string" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "string" },
+          "decision_maker": { "type": ["string", "null"] },
+          "source_text": { "type": "string" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "level": { "enum": ["high", "medium", "low"] },
+          "source_text": { "type": "string" }
+        }
+      }
+    },
+    "pending_confirmations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "source_text": { "type": "string" }
+        }
+      }
+    }
+  }
+}

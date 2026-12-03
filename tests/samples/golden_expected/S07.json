@@ -1,0 +1,6 @@
+{"topic":"数据看板需求会","held_at":"2026-09-03T10:00","participants":"王伟,王伟,张三",
+ "task_count":2,
+ "checks":[
+   {"idx":0,"owner_original":"王伟","owner_resolved":null,"owner_confirmed":0,"deadline_null":true},
+   {"idx":1,"owner_original":"王伟","owner_resolved":null,"owner_confirmed":0,"deadline_null":true}
+ ]}

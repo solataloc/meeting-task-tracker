@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="会议任务助手">
+  <!-- favicon：此前 index.html 引用了 /static/mark.svg 但文件不存在，
+       每次加载都会产生一条 404（控制台可见）。这里补上，与页面图标风格一致。 -->
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="#2563EB"/>
+  <path d="M9 11.5h14M9 16h14M9 20.5h9" stroke="#FFFFFF" stroke-width="2.2"
+        stroke-linecap="round" fill="none"/>
+  <circle cx="23.5" cy="22.5" r="5" fill="#16A34A"/>
+  <path d="M21.4 22.6l1.5 1.5 2.9-3" stroke="#FFFFFF" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

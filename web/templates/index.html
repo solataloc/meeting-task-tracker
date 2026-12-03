@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<!-- V17E-PLAIN-WORDING: 设置面板字段标签去英文术语（2026-09-28） -->
+<!-- V17-PLAIN-WORDING: 界面文案改为通俗书面语（2026-09-28 用户要求） -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTT 会议任务助手</title>
+<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="/static/mark.svg">
+<meta name="theme-color" content="#FBFBFC">
+
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/style.css?v=20260916b">
+</head>
+<body>
+
+<!-- ============ 图标单一来源（symbol 定义，渲染处用 <use href="#i-…">） ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0v5l1.5 3h-15L6 13V8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 12a7 7 0 0 0-.2-1.7l2-1.5-2-3.5-2.3.9a7 7 0 0 0-3-1.7L13 2h-2l-.5 2.5a7 7 0 0 0-3 1.7l-2.3-.9-2 3.5 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .2 1.7l-2 1.5 2 3.5 2.3-.9a7 7 0 0 0 3 1.7L11 22h2l.5-2.5a7 7 0 0 0 3-1.7l2.3.9 2-3.5-2-1.5c.13-.55.2-1.12.2-1.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-meeting" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17 9l4-2v10l-4-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 4 1 5.6L12 16l-5 2.4 1-5.6-4-4 5.6-.8L12 3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.4" fill="currentColor"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="15.5" y="4" width="5" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-decision" viewBox="0 0 24 24"><circle cx="7" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 12h10M17 8l4-4M21 8l-4-4M17 16l4 4M21 16l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app-shell">
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <button class="topbar__brand" id="brand-home" type="button" aria-label="MTT 会议任务助手 · 回到今日">
+        <svg class="topbar__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2" fill="var(--accent)"/>
+          <rect x="13" y="3" width="8" height="8" rx="2" fill="var(--ink)"/>
+          <rect x="3" y="13" width="8" height="8" rx="2" fill="var(--ink)"/>
+          <rect x="13" y="13" width="8" height="8" rx="2" fill="var(--accent-soft-strong)" stroke="var(--accent)" stroke-width="1"/>
+        </svg>
+        <span class="topbar__brand-text">
+          <b>MTT</b><span class="topbar__brand-sub">会议任务助手</span>
+        </span>
+      </button>
+
+    <div class="topbar__center">
+      <div class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q-search" type="search" placeholder="搜索任务、负责人、决策" autocomplete="off">
+        <kbd class="kbd">⌘K</kbd>
+      </div>
+    </div>
+
+    <!-- V11：系统运行状态胶囊。原实现在 .sidebar-foot 里平铺四项
+         （识别方式 / 任务数 / 转写引擎 / 模型熔断），而侧栏默认 56px 折叠，
+         该区域靠 hover 才展开 —— 等于系统健康信息在默认视图里根本看不见。
+         导航栏只该放导航，这四项合并为顶栏一个胶囊：一眼看得到，
+         点开才展开细节，异常时胶囊本身变色。四个 id 原样保留，JS 取值不变。 -->
+    <div class="sys" id="sys">
+      <button class="sys__btn" id="sys-btn" type="button"
+              aria-expanded="false" aria-controls="sys-pop" title="系统运行状态">
+        <i class="sys__dot" id="sys-dot"></i>
+        <span class="sys__text" id="sys-text">运行正常</span>
+        <svg class="icon sys__caret" aria-hidden="true"><use href="#i-caret"/></svg>
+      </button>
+      <div class="sys__pop" id="sys-pop" hidden>
+        <div class="sys__line" id="mode-tag">识别方式：加载中</div>
+        <div class="sys__line" id="db-tag"></div>
+        <!-- 转写引擎/模型状态：未就绪时用警示色并给出原因与修复指引（V8） -->
+        <div class="sys__line" id="asr-engine-tag"></div>
+        <!-- V9：模型通道熔断提示。上游挂死时识别会秒回本地规则结果，
+             不解释「为什么这么快、为什么质量变了」，用户只会以为系统坏了。 -->
+        <div class="sys__line" id="llm-breaker-tag"></div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary btn-sm" id="btn-new-quick" type="button" title="新建会议（粘贴/上传逐字稿）">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+        <span class="topbar__btn-label">新建</span>
+      </button>
+      <button class="btn btn-ghost btn-sm topbar__icon-btn" id="btn-reminders" type="button" title="提醒动态" aria-label="提醒">
+        <svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span class="tag num" id="reminder-count"></span>
+      </button>
+      <a class="btn btn-ghost btn-sm topbar__icon-btn" id="btn-help" href="/help" target="_blank" rel="noopener" title="使用指南 · 分享给同事" aria-label="使用指南">
+        <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+      </a>
+      <button class="btn btn-ghost btn-sm topbar__icon-btn" id="btn-settings" type="button" title="设置" aria-label="设置">
+        <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ============ 侧栏（icon 列，hover 展开） ============ -->
+    <nav class="sidebar" aria-label="主导航">
+      <div class="sidebar__primary">
+        <div class="nav-label">工作区</div>
+        <button class="nav-item is-active" data-view="workbench" type="button" title="工作台">
+          <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-dash"/></svg></span>
+          <span class="nav-text">工作台</span>
+          <span class="nav-badge num" id="nav-badge-workbench"></span>
+        </button>
+        <button class="nav-item" data-view="new" type="button" title="新建会议">
+          <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-meeting"/></svg></span>
+          <span class="nav-text">新建会议</span>
+        </button>
+        <button class="nav-item" data-view="tasks" type="button" title="任务管理">
+          <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg></span>
+          <span class="nav-text">任务管理</span>
+          <span class="nav-badge num" id="nav-badge-tasks"></span>
+        </button>
+        <button class="nav-item" data-view="meetings" type="button" title="会议回顾">
+          <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <span class="nav-text">会议回顾</span>
+        </button>
+        <button class="nav-item" data-view="rules" type="button" title="规则拆分">
+          <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span>
+          <span class="nav-text">规则拆分</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============ 内容区 ============ -->
+    <main class="content">
+
+      <!-- ---------- 工作台 -->
+      <section class="view is-active" data-view="workbench">
+        <div class="page-head page-head--hero">
+          <div class="page-head__lead">
+            <h1 id="wb-greeting">今天</h1>
+            <div class="sub" id="wb-date"></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="page-head__actions">
+            <button class="btn btn-sm" id="btn-run-reminder" type="button" title="立即扫描催办">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+              <span>立即扫描</span>
+            </button>
+            <button class="btn btn-primary" id="btn-goto-new" type="button">新建会议</button>
+          </div>
+        </div>
+
+        <div id="wb-banner-host"></div>
+        <!-- V9：模型通道熔断横幅。移动端侧栏是 display:none，只挂在侧栏
+             等于手机用户永远看不到「当前为什么走本地规则」。 -->
+        <div id="wb-breaker-host"></div>
+        <!-- V10：识别结果待确认留痕。抽完切到工作台也能看见，不至于"关掉弹窗就丢了" -->
+        <div id="wb-pending-host"></div>
+
+        <!-- V11：四个大统计格压成一行筛选 chips。
+             原实现把「今日到期 / 已逾期 / 进行中 / 待确认」四块同等重量的
+             大数字并排，其中前两个是时间维度、第三个是状态维度、
+             第四个是流程维度 —— 三个维度混在一行，用户建立不了优先级；
+             四块共占约 140px 垂直空间，把真正要处理的队列推到折线以下。
+
+             现在数字降级为 chip 后缀，筛选与浏览合并为一次点击，省下约
+             110px 全部让给「需要处理」队列。
+             五个 chip 的 data-filter 取值与 #st-* 四个 id 全部沿用旧值，
+             JS 的取值逻辑一行都不用改；保留「进行中」是因为它原本是
+             工作台上唯一的进行中入口，删掉即是功能回退。 -->
+        <div class="wb-chips" id="wb-chips" role="group" aria-label="按状态查看任务（跳转到任务管理）">
+          <button class="chip" data-filter="all" type="button">
+            <span class="chip__t">全部</span><span class="chip__n num" id="st-all">–</span>
+          </button>
+          <button class="chip is-danger" data-filter="overdue" type="button">
+            <span class="chip__t">已逾期</span><span class="chip__n num" id="st-overdue">–</span>
+          </button>
+          <button class="chip is-accent" data-filter="due_today" type="button">
+            <span class="chip__t">今日到期</span><span class="chip__n num" id="st-due-today">–</span>
+          </button>
+          <button class="chip" data-filter="doing" type="button">
+            <span class="chip__t">进行中</span><span class="chip__n num" id="st-doing">–</span>
+          </button>
+          <button class="chip is-warn" data-filter="pending" type="button">
+            <span class="chip__t">待确认</span><span class="chip__n num" id="st-pending">–</span>
+          </button>
+        </div>
+
+        <!-- 需要处理 -->
+        <section class="section">
+          <div class="section-head">
+            <h2>需要处理</h2>
+            <div class="spacer"></div>
+            <span class="tag" id="wb-list-count"></span>
+          </div>
+          <div class="card">
+            <div class="card-body tight" id="wb-list-host"></div>
+          </div>
+        </section>
+
+        <!-- 最近提醒动态 -->
+        <section class="section">
+          <div class="section-head">
+            <h2>最近提醒动态</h2>
+          </div>
+          <div class="card">
+            <div class="card-body" id="wb-timeline-host"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ---------- 新建会议 -->
+      <section class="view" data-view="new">
+        <div class="page-head">
+          <div class="page-head__lead">
+            <h1>新建会议</h1>
+            <div class="sub">粘贴逐字稿，识别出摘要、决策与任务；确认保存后自动发出企微提醒</div>
+          </div>
+        </div>
+
+        <!-- V11：三步步骤条。识别是重量级动作 —— 上游补全接口挂死时，
+             后端要等满 read timeout（默认 180s）才降级。此前点完按钮
+             页面没有任何阶段概念，用户不知道走到哪了、能不能切走、
+             失败会不会丢数据。步骤条把这条长动作拆成可见的三段，
+             由 app.js 的 setStep() 在识别开始/成功/失败时推进。 -->
+        <ol class="steps" id="new-steps">
+          <li class="steps__i is-active" id="step-1">
+            <span class="steps__no"><b>1</b><svg class="icon steps__ck" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="steps__t">填写纪要</span>
+          </li>
+          <li class="steps__i" id="step-2">
+            <span class="steps__no"><b>2</b><svg class="icon steps__ck" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="steps__t">识别内容</span>
+          </li>
+          <li class="steps__i" id="step-3">
+            <span class="steps__no"><b>3</b><svg class="icon steps__ck" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="steps__t">核对保存</span>
+          </li>
+        </ol>
+
+        <div class="new-grid">
+          <!-- 左：大 textarea -->
+          <div class="new-grid__left">
+            <div class="card new-pane">
+              <div class="card-head">
+                <h2>会议纪要</h2>
+                <div class="spacer"></div>
+                <div class="seg seg-inline" id="input-seg">
+                  <button class="seg-item is-active" data-mode="paste" type="button">粘贴</button>
+                  <button class="seg-item" data-mode="file" type="button">文件</button>
+                  <button class="seg-item" data-mode="audio" type="button">录音</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <!-- 粘贴 -->
+                <div class="new-mode" id="pane-paste">
+                  <textarea class="textarea" id="new-text" rows="13"
+                    placeholder="把会议记录粘贴到这里。&#10;&#10;例：&#10;张三负责把登录接口改完，下周三前给到测试。&#10;李四跟进压测报告，本周五输出。&#10;决定：灰度时间定在下周一。"></textarea>
+                  <div class="new-mode__bar">
+                    <span class="tag num" id="text-count">0 字</span>
+                    <div class="spacer"></div>
+                    <button class="btn btn-ghost btn-sm" id="btn-sample" type="button">填入示例</button>
+                  </div>
+                </div>
+                <!-- 文件 -->
+                <div class="new-mode hidden" id="pane-file">
+                  <div class="field">
+                    <label for="file-input">上传纪要文件</label>
+                    <input class="input" id="file-input" type="file" accept=".txt,.md,.markdown">
+                    <div class="hint">支持 .txt / .md；读取后内容会填到上面的文本框，可以改完再识别。</div>
+                  </div>
+                  <div class="banner is-info hidden" id="file-status"></div>
+                </div>
+                <!-- 录音 -->
+                <div class="new-mode hidden" id="pane-audio">
+                  <div class="field">
+                    <label for="audio-input">上传录音（在本机转写，音频不外传）</label>
+                    <input class="input" id="audio-input" type="file" accept=".mp3,.wav,.m4a,.flac,.ogg">
+                    <div class="hint">转写完成后可以人工修改再识别；目前优先使用录音豆等外部来源的逐字稿，这里作为备用。</div>
+                  </div>
+                  <div class="banner is-info hidden" id="audio-progress-box">
+                    <div class="progress"><i id="audio-progress-bar" style="width:0%"></i></div>
+                    <div class="hint" id="audio-progress-text"></div>
+                  </div>
+                  <div class="banner is-info hidden" id="audio-status"></div>
+                  <div class="field hidden" id="audio-text-box">
+                    <label for="audio-text">转写文本（可编辑）</label>
+                    <textarea class="textarea" id="audio-text" rows="12"></textarea>
+                    <div class="hint">确认无误后点「开始识别」，转写文本会作为纪要内容。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- V10：确认面板改在弹窗内渲染（宿主 #cp-host 由 openConfirmDialog
+                 动态创建）。此处保留的是"识别结果待确认"的常驻入口。 -->
+            <div id="cp-pending-host"></div>
+          </div>
+
+          <!-- 右：会议元信息 + 识别 -->
+          <div class="new-grid__right">
+            <div class="card new-meta">
+              <div class="card-head"><h2>会议信息</h2></div>
+              <div class="card-body">
+                <div class="field">
+                  <label for="new-topic">会议主题</label>
+                  <input class="input" id="new-topic" type="text" placeholder="如：双周迭代同步会">
+                  <div class="err hidden" id="err-topic">会议主题必填</div>
+                </div>
+                <div class="field">
+                  <label for="new-held">会议时间</label>
+                  <input class="input" id="new-held" type="datetime-local" step="60">
+                  <div class="hint">相对时间（如"下周三"）以该时间为基准换算</div>
+                </div>
+                <div class="field">
+                  <label for="new-participants">参会人（可选）</label>
+                  <input class="input" id="new-participants" type="text" placeholder="逗号分隔，如：张三,李四">
+                </div>
+                <details class="bg-fold">
+                  <summary class="muted-2" style="cursor:pointer">会议背景（可选，填了能让识别更准）</summary>
+                  <div class="field" style="margin-top:8px">
+                    <label for="new-bg-topic">中心主题</label>
+                    <input class="input" id="new-bg-topic" type="text" placeholder="这次会议围绕什么展开">
+                  </div>
+                  <div class="field">
+                    <label for="new-bg-directions">讨论方向（每行一个）</label>
+                    <textarea class="textarea" id="new-bg-directions" rows="2" placeholder="会议要讨论的几个方向"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="new-bg-logic">梳理要求</label>
+                    <textarea class="textarea" id="new-bg-logic" rows="2" placeholder="希望按什么逻辑整理，如：按决议/待办/风险归类"></textarea>
+                  </div>
+                </details>
+                <div class="new-actions">
+                  <button class="btn btn-primary new-actions__primary" id="btn-extract" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                    <span>开始识别</span>
+                  </button>
+                  <span class="tag" id="extract-hint"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 把「我能不能走开」这个疑问从用户脑子里直接拿走 -->
+        <p class="new-foot">识别通常 20–60 秒完成；期间可以切到其他页面，结果会保留在「待确认」里。</p>
+      </section>
+
+      <!-- ---------- 规则拆分（本地规则，不调用模型） ---------------- -->
+      <section class="view" data-view="rules">
+        <div class="page-head">
+          <div class="page-head__lead">
+            <h1>规则拆分</h1>
+            <div class="sub">只用本机规则拆分会议纪要：不调用模型、不需要密钥，毫秒出结果。负责人拿不准的会标成「待确认」，交给你指派，不会悄悄丢掉。</div>
+          </div>
+        </div>
+
+        <div class="new-grid">
+          <div class="new-grid__left">
+            <div class="card new-pane">
+              <div class="card-head"><h2>会议纪要原文</h2></div>
+              <div class="card-body">
+                <textarea class="textarea" id="rules-text" rows="13"
+                  placeholder="每行一条、写成「说话人：内容」识别最准。&#10;&#10;例：&#10;张三：登录接口改造这个事我来负责，下周三之前完成。&#10;李四：支付模块的单元测试我接，本周五前给结果。&#10;主持人：另外安全扫描的报告要在这周内提交，谁来做？"></textarea>
+                <div class="new-mode__bar">
+                  <span class="tag num" id="rules-count">0 字</span>
+                  <div class="spacer"></div>
+                  <button class="btn btn-ghost btn-sm" id="btn-rules-sample" type="button">填入示例</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="new-grid__right">
+            <div class="card new-meta">
+              <div class="card-head"><h2>拆分设置</h2></div>
+              <div class="card-body">
+                <div class="field">
+                  <label for="rules-topic">会议主题</label>
+                  <input class="input" id="rules-topic" type="text" placeholder="如：双周迭代同步会">
+                  <div class="err hidden" id="err-rules-topic">会议主题必填</div>
+                </div>
+                <div class="field">
+                  <label for="rules-held">会议时间</label>
+                  <input class="input" id="rules-held" type="datetime-local" step="60">
+                  <div class="hint">「下周三」这类相对时间以该时间为基准换算</div>
+                </div>
+                <div class="field">
+                  <label for="rules-participants">参会人（可选）</label>
+                  <input class="input" id="rules-participants" type="text" placeholder="逗号分隔，如：张三,李四">
+                </div>
+                <div class="new-actions">
+                  <button class="btn btn-primary new-actions__primary" id="btn-rules-extract" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                    <span>用本地规则拆分</span>
+                  </button>
+                </div>
+                <div class="hint" id="rules-hint"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本次拆分摘要：抽到几条 / 几条待指派 / 哪些行没拆出任务。
+             规则引擎会静默跳过不成任务的行，这里是它的可见账本。 -->
+        <div id="rules-pending-host"></div>
+        <div id="rules-summary-host"></div>
+      </section>
+
+      <!-- ---------- 任务管理 -->
+
+      <section class="view" data-view="tasks">
+        <div class="page-head">
+          <div class="page-head__lead">
+            <h1>任务管理</h1>
+            <div class="sub" id="task-list-count"></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="page-head__actions">
+            <div class="seg seg-inline view-switch" role="group" aria-label="任务视图切换">
+              <button class="seg-item is-active" id="btn-task-list" type="button" aria-pressed="true" title="列表视图">
+                <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>列表</span>
+              </button>
+              <button class="seg-item" id="btn-task-board" type="button" aria-pressed="false" title="看板视图">
+                <svg class="icon" aria-hidden="true"><use href="#i-board"/></svg><span>看板</span>
+              </button>
+            </div>
+            <button class="btn btn-sm" id="btn-export-csv" type="button">导出 CSV</button>
+            <button class="btn btn-sm" id="btn-export-md" type="button">导出 Markdown</button>
+          </div>
+        </div>
+
+        <!-- V11：三个带 label 的下拉 + 一行独立操作条，压成一行。
+             三个 select 全部保留 —— 7 种状态 / 全部成员 / 全部会议这些
+             长选项换成 chips 会被塞进浮层，是退步；真正被去掉的只是
+             重复的 label 标签行和 __bar 的分隔行，语义交给首个 option
+             承担（"全部状态"/"全部成员"/"全部会议"）。净省约 60px。 -->
+        <div class="card task-filters">
+          <div class="card-body task-filters__row">
+            <select class="select select--chip" id="f-status" aria-label="按状态筛选">
+              <option value="">全部状态</option>
+              <option value="pending">待确认</option>
+              <option value="todo">待开始</option>
+              <option value="doing">进行中</option>
+              <option value="blocked">阻塞</option>
+              <option value="done">已完成</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <select class="select select--chip" id="f-owner" aria-label="按负责人筛选"><option value="">全部成员</option></select>
+            <select class="select select--chip" id="f-meeting" aria-label="按来源会议筛选"><option value="">全部会议</option></select>
+            <button class="chip-toggle" id="f-overdue" type="button" aria-pressed="false">仅看逾期</button>
+            <button class="chip-toggle" id="f-due" type="button" aria-pressed="false">仅看今日到期</button>
+            <span class="tag" id="f-active-tag"></span>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="f-reset" type="button">重置筛选</button>
+          </div>
+        </div>
+
+        <!-- 任务区：列表 <-> 看板 由 app.js 按 STATE 切换 -->
+        <div id="task-board-host" class="board" hidden></div>
+        <div class="card" id="task-list-card">
+          <div class="card-body tight" id="task-list-host"></div>
+        </div>
+
+        <!-- V11：批量操作条。刻意放在 #task-list-card **之外**、作为兄弟节点：
+             .card 带 overflow:hidden，一旦把吸底条放进卡内，sticky 的约束容器
+             会从滚动容器退化成卡片自身（卡片高度恰好等于内容高度，没有可吸附
+             空间），粘性被静默吃掉 —— V10.1 在弹窗里踩过一次。
+             选中任意一行才出现，不选中不占任何版面。 -->
+        <div class="bulk-bar" id="bulk-bar" hidden>
+          <span class="bulk-bar__count" id="bulk-count">已选 0 件</span>
+          <span class="bulk-bar__hint" id="bulk-hint"></span>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" id="bulk-doing" type="button">设为进行中</button>
+          <button class="btn btn-sm" id="bulk-done" type="button">标记完成</button>
+          <button class="btn btn-ghost btn-sm" id="bulk-clear" type="button">取消选择</button>
+        </div>
+      </section>
+
+      <!-- ---------- 会议回顾 -->
+      <section class="view" data-view="meetings">
+        <div class="page-head">
+          <div class="page-head__lead">
+            <h1>会议回顾</h1>
+            <div class="sub">点开会次看决策、任务与原文</div>
+          </div>
+          <div class="spacer"></div>
+          <span class="tag num" id="meeting-count"></span>
+        </div>
+        <div id="meeting-review-host"></div>
+        <div class="card">
+          <div class="card-body tight" id="meeting-list-host"></div>
+        </div>
+
+        <!-- 会议草稿箱：识别了但没分析完成（未确认保存）的会议，不进会议回顾 -->
+        <section class="section" id="draft-section">
+          <div class="section-head">
+            <h2>会议草稿箱</h2>
+            <div class="spacer"></div>
+            <span class="tag num" id="draft-count"></span>
+          </div>
+          <div class="card">
+            <div class="card-body tight" id="draft-list-host"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ 底部标签栏（窄屏） ============ -->
+  <nav class="tabbar" aria-label="主导航（窄屏）">
+    <button class="tab-item is-active" data-view="workbench" type="button" aria-label="工作台">
+      <svg class="icon" aria-hidden="true"><use href="#i-dash"/></svg>
+      <span>工作台</span>
+    </button>
+    <button class="tab-item" data-view="new" type="button" aria-label="新建">
+      <svg class="icon" aria-hidden="true"><use href="#i-meeting"/></svg>
+      <span>新建</span>
+    </button>
+    <button class="tab-item" data-view="tasks" type="button" aria-label="任务">
+      <svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg>
+      <span>任务</span>
+    </button>
+    <button class="tab-item" data-view="meetings" type="button" aria-label="会议">
+      <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+      <span>会议</span>
+    </button>
+    <button class="tab-item" data-view="rules" type="button" aria-label="规则拆分">
+      <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+      <span>规则</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast-host"></div>
+<div id="dialog-host"></div>
+<div id="drawer-host"></div>
+<div id="cmd-host"></div>
+
+<script src="/static/app.js?v=20260916b"></script>
+</body>
+</html>

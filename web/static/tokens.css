@@ -1,0 +1,174 @@
+/* ==========================================================================
+   MTT V3 · 设计 token 单一来源
+   规则：页面 CSS 只允许引用 var(--…)，禁止内联色值 / 字号 / 间距字面量。
+   定位：近中性灰阶 + 一个强调色 + 语义色只点睛的瑞士网格工作台。
+   ========================================================================== */
+:root {
+  /* --- 底色 --- */
+  --bg: #FBFBFC;
+  --surface: #FFFFFF;
+  --surface-sunken: #F7F7F8;
+
+  /* --- 文字 --- */
+  --ink: #18181B;
+  --ink-2: #52525B;
+  --ink-3: #8B8B93;
+
+  /* --- 线 --- */
+  --line: #E9E9EC;
+  --line-strong: #D4D4D8;
+
+  /* --- 强调（全站唯一可点击暗示色） --- */
+  --accent: #2563EB;
+  --accent-soft: #EFF4FF;
+  --accent-ring: rgba(37, 99, 235, .18);
+
+  /* --- 主按钮：近黑底白字，无投影 --- */
+  --btn-bg: #18181B;
+  --btn-bg-hover: #2B2B31;
+  --btn-ink: #FFFFFF;
+
+  /* --- 语义色：仅点睛（状态圆点 / 逾期文字 / 危险按钮描边） --- */
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --success: #15803D;
+  --warn: #B45309;
+  --warn-soft: #FFFBEB;
+  --blocked: #6D28D9;
+
+  /* --- 字体 --- */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+             "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* --- 字号：仅 5 档 --- */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-28: 28px;
+
+  /* --- 字重：400 / 500 / 600，全局禁用 700 --- */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semi: 600;
+
+  /* --- 间距（4pt 网格） --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-8: 48px;
+
+  /* --- 圆角：禁用 999px 胶囊（未读数字角标除外） --- */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* --- 阴影：仅两级，无彩色投影 --- */
+  --sh-1: 0 1px 2px rgba(24, 24, 27, .04);
+  --sh-2: 0 8px 24px rgba(24, 24, 27, .10);
+
+  /* --- 浮层/抽屉阴影（V3.1 app-shell 新增） --- */
+  --sh-3: 0 20px 48px rgba(24, 24, 27, .14), 0 2px 6px rgba(24, 24, 27, .05);
+  --sh-focus: 0 0 0 3px var(--accent-ring);
+
+  /* --- 动效：只动 opacity / transform / border-color / background --- */
+  --ease-out: cubic-bezier(.2, .6, .25, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+
+  /* --- 尺度 --- */
+  --sidebar-w: 224px;
+  --sidebar-w-narrow: 56px;
+  --topbar-h: 56px;
+  --row-h: 48px;
+  --content-w: 1160px;
+  --ctl-h: 36px;
+  --ctl-h-sm: 32px;
+  --mask: rgba(24, 24, 27, .35);
+
+  /* ============ V3.1 应用壳 token 追加（保持既有不删） ============ */
+
+  /* --- 强调态：hover / active / pressed 子态（保持唯一强调色） --- */
+  --accent-ink: #1D4ED8;
+  --accent-soft-strong: #DBE7FF;
+
+  /* --- 浮起层级：三级卡片背景（drawer/popover 用 elevated） --- */
+  --surface-elevated: #FFFFFF;
+  --surface-hover: #F4F4F6;
+  --surface-sunken-strong: #F1F1F3;
+
+  /* --- 文本四级 --- */
+  --ink-4: #A1A1AA;
+  --ink-inverse: #FAFAFA;
+
+  /* --- 分割线三级 --- */
+  --line-soft: #F1F1F3;
+
+  /* --- 语义色加强（仅点睛，不入图标库主色） --- */
+  --success-soft: #ECFDF5;
+  --blocked-soft: #F5F3FF;
+  --danger-soft-strong: #FEE2E2;
+
+  /* --- 字号补充（保留 5 档原则，再补 1 档 hero） --- */
+  --fs-11: 11px;
+  --fs-20: 20px;
+  --fs-36: 36px;
+
+  /* --- 间距补充（保持 4pt 网格） --- */
+  --sp-7: 40px;
+  --sp-10: 64px;
+
+  /* --- 圆角补充（保留 6/8/12/999） --- */
+  --r-xs: 4px;
+  --r-xl: 16px;
+
+  /* --- 应用壳尺度 --- */
+  --topbar-h-app: 52px;
+  --sidebar-w-app: 56px;
+  --sidebar-w-app-expanded: 200px;
+  --drawer-w: 720px;
+  --content-w-app: 1080px;
+
+  /* --- 行高补充 --- */
+  --lh-tight: 1.3;
+  --lh-normal: 1.55;
+
+  /* --- 字体补充：保留系统字（不引入外链） --- */
+  --font-display: var(--font-ui);
+
+  /* --- icon 尺寸（内联 SVG 使用） --- */
+  --icon-12: 12px;
+  --icon-14: 14px;
+  --icon-16: 16px;
+  --icon-20: 20px;
+  --icon-24: 24px;
+
+  /* --- Z-index 分层 --- */
+  --z-sticky: 8;
+  --z-drawer: 60;
+  --z-dialog: 70;
+  --z-cmd: 80;
+  --z-toast: 90;
+
+  /* ============ V11 追加：工作台 chips / 新建会议步骤条 / 批量操作条 ============ */
+
+  /* 筛选 chip 高度：与既有 --ctl-h-sm(32) 错开 2px，让筛选行比按钮组更轻 */
+  --chip-h: 30px;
+  /* 步骤条序号圆点直径 */
+  --steps-no: 20px;
+  /* 批量操作条高度 */
+  --bulk-h: 56px;
+  /* 队列首行左缘的焦点竖条宽度（替代原 hero 卡） */
+  --focus-bar: 3px;
+
+  /* 深底（批量操作条用 --btn-bg 近黑）上的描边 / 悬停 / 次级文字。
+     浅底 token 在深底上不可用，单列一组，避免 rgba 内联散落各处。 */
+  --on-dark-line: rgba(255, 255, 255, .28);
+  --on-dark-hover: rgba(255, 255, 255, .10);
+  --on-dark-muted: rgba(255, 255, 255, .62);
+}

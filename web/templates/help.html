@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- V17E-PLAIN-WORDING: 设置面板字段标签去英文术语（2026-09-28） -->
+<!-- V17-PLAIN-WORDING: 界面文案改为通俗书面语（2026-09-28 用户要求） -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>使用指南 · 会议任务助手</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: var(--sp-5) var(--sp-4) var(--sp-8);
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui); font-size: var(--fs-14);
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: var(--sp-5); margin-bottom: var(--sp-4);
+  }
+  .eyebrow {
+    font-size: var(--fs-12); color: var(--ink-3);
+    letter-spacing: .04em; margin-bottom: var(--sp-2);
+  }
+  h1 { font-size: var(--fs-18); font-weight: var(--fw-semi); margin: 0 0 var(--sp-1); }
+  h2 { font-size: var(--fs-15); font-weight: var(--fw-semi); margin: 0 0 var(--sp-3); }
+  .sub { color: var(--ink-2); font-size: var(--fs-13); margin: 0 0 var(--sp-4); }
+  .share { display: flex; gap: var(--sp-4); align-items: center; flex-wrap: wrap; }
+  .share img {
+    width: 132px; height: 132px; background: #fff;
+    border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px;
+  }
+  .share-url {
+    font-family: var(--font-mono, monospace); font-size: var(--fs-13);
+    background: var(--surface-sunken); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3);
+    word-break: break-all; margin-bottom: var(--sp-2);
+  }
+  .share-note { font-size: var(--fs-12); color: var(--ink-3); margin: 0; }
+  ol.steps { margin: 0; padding-left: var(--sp-5); }
+  ol.steps li { margin-bottom: var(--sp-2); }
+  ol.steps b { font-weight: var(--fw-semi); }
+  ul.plain { margin: 0; padding-left: var(--sp-5); color: var(--ink-2); font-size: var(--fs-13); }
+  ul.plain li { margin-bottom: var(--sp-1); }
+  .divider { border-top: 1px solid var(--line); margin: var(--sp-4) 0; }
+  .btn-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-4); }
+  .btn {
+    height: var(--ctl-h); padding: 0 var(--sp-4);
+    border: 1px solid var(--line-strong); border-radius: var(--r-md);
+    background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: var(--fs-14); font-weight: var(--fw-medium);
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background var(--dur-1) var(--ease-out);
+  }
+  .btn:hover { background: var(--surface-sunken); }
+  .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink);
+  }
+  .btn-primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+  .faq dt { font-weight: var(--fw-semi); margin-top: var(--sp-3); }
+  .faq dd { margin: 0; color: var(--ink-2); font-size: var(--fs-13); }
+  .footer { text-align: center; color: var(--ink-3); font-size: var(--fs-12); margin-top: var(--sp-5); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <div class="eyebrow">MEETING TASK TRACKER</div>
+    <h1>会议任务助手 · 使用指南</h1>
+    <p class="sub">开会出任务、到人、督促完成——全流程在群里和这个页面闭环，无需安装任何东西。</p>
+
+    <h2>扫码直达</h2>
+    <div class="share">
+      <img src="/qr" alt="地址二维码" width="132" height="132">
+      <div>
+        <div class="share-url" id="share-url">…</div>
+        <p class="share-note">手机企微扫左侧二维码即可打开（需与主持人同一办公网络）。<br>把上面这个地址发到企微群，同事点开即用。</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" id="btn-tasks" href="/#/tasks">打开任务面板</a>
+      <a class="btn" href="/">进入系统首页</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>我是责任人（收到任务的人）</h2>
+    <ol class="steps">
+      <li><b>第一次使用</b>：打开系统 → 左侧「成员」→「新建成员」登记自己的姓名/部门（可选填企微 userid 和手机号，之后群里提醒才能 @到你）。</li>
+      <li><b>收到企微群消息</b>：消息里的「回执入口」链接可直接点——免登录，一键 <b>标记完成 / 延后 1 天 / 申请改期</b>，72 小时内有效。</li>
+      <li><b>链接过期了</b>：打开任务面板，找到自己的任务，直接在详情里更新状态或留言。</li>
+      <li><b>认领任务</b>：负责人还空着（待确认）的任务，任何人都可以在任务详情里把「负责人」改成自己——认领后状态自动变为「待开始」，并开始参与提醒。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>我是主持人（开会的人）</h2>
+    <ol class="steps">
+      <li>「新建会议」→ 填主题、日期、与会人；有逐字稿/纪要原文就粘贴进去，也可填会议背景帮助 AI 理解。</li>
+      <li>点「识别任务」→ AI 按「决议 / 风险 / 待办」分类整理，你逐条核对责任人和截止时间。</li>
+      <li>点「确认保存」→ 任务落到每个人的名下，<b>自动推送企微群并 @到责任人</b>。</li>
+      <li>纪要页可按公司模板（BDRD-XZ-002）一键生成、编辑、导出。</li>
+    </ol>
+    <div class="divider"></div>
+    <p class="sub" style="margin-bottom: 8px;"><b>开一次提醒（管理员，一次性配置）</b></p>
+    <ul class="plain">
+      <li>设置 → 「企微群机器人」→ 粘贴群机器人的 Webhook 地址（企微群里：添加机器人 → 复制 Webhook）。</li>
+      <li>成员列表里给每个人填上企微 userid 或手机号，提醒就能精确 @到人。</li>
+      <li>每日到期/逾期提醒由后台自动跑；也可在「提醒」页手动执行一轮。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>常见问题</h2>
+    <dl class="faq">
+      <dt>链接打不开？</dt>
+      <dd>确认你与主持人连接的是同一个办公网络（同一 WiFi/网线）；首次启动时 Windows 防火墙弹窗需要点「允许访问」。</dd>
+      <dt>数据存在哪？</dt>
+      <dd>全部存在主持人电脑的本地数据库里，不经任何外部服务器；页面不设密码，仅限办公网内使用。</dd>
+      <dt>任务状态有哪些？</dt>
+      <dd>待确认 → 待开始 → 进行中 → 已完成 / 已阻塞 / 已取消。会议纪要导出时会自动带上最新状态。</dd>
+    </dl>
+  </div>
+
+  <div class="footer">会议任务助手 · 局域网共享模式 · 数据不出内网</div>
+</div>
+<script>
+  var base = location.origin;
+  document.getElementById('share-url').textContent = base + '/';
+  document.getElementById('btn-tasks').href = base + '/#/tasks';
+</script>
+</body>
+</html>

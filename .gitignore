@@ -1,0 +1,103 @@
+# ---- credentials ----
+.env
+.env.local
+*.key
+*.pem
+secrets*.json
+
+# ---- data (real business data must never be committed) ----
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+backend/data/
+deploy/data/
+logs/
+*.log
+
+# ---- runtime artifacts ----
+__pycache__/
+*.py[cod]
+*.bak
+*.bak_*
+*_bak_*/
+deploy_backup_*/
+_archive*/
+.pytest_cache/
+node_modules/
+
+# ---- venv ----
+.venv/
+venv/
+env/
+
+# ---- media (large; only curated screenshots are committed) ----
+*.wav
+*.m4a
+*.mp3
+*.mp4
+# exceptions: intentionally committed
+!docs/screenshots/*.png
+
+# scratch files
+*_tmp.txt
+*.tmp
+
+# ---- certificates & keys (never commit) ----
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+*.ppk
+*.asc
+*.gpg
+*.kdbx
+
+# ---- credential stores ----
+credentials.json
+service-account.json
+.npmrc
+.pypirc
+.netrc
+secrets*.json
+master.key
+
+# NOTE: .env.example IS committed on purpose -- it is the documented template
+# with every secret left empty. Only the real .env is ignored.
+
+# ---- local environment / IDE ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# environment-coupled tests parked outside the repo (they reference scripts and
+# hosts that only exist on the original machine). Kept locally for reference.
+_excluded_*/
+_excluded_*/
+
+# ---- private keys (explicit names, glob alone would miss them) ----
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.pub# public halves are harmless, keep them out too
+
+# superseded frontend versions kept locally only
+web/_*/
+
+# ---- local runtime ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/

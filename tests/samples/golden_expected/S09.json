@@ -1,0 +1,6 @@
+{"topic":"上线准备","held_at":"2026-09-03T10:00",
+ "task_count":1,
+ "checks":[
+   {"idx":0,"owner_original":"刘强","owner_resolved":"刘强","owner_confirmed":1,
+    "deadline_expr":"尽快","deadline":"2026-09-04 23:59:59","confidence":"low"}
+ ]}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- V17E-PLAIN-WORDING: 设置面板字段标签去英文术语（2026-09-28） -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page_title }}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='tokens.css') }}">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: var(--sp-5) var(--sp-4) var(--sp-8);
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui); font-size: var(--fs-14);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 420px; margin: 0 auto; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: var(--sp-5);
+  }
+  .eyebrow {
+    font-size: var(--fs-12); color: var(--ink-3);
+    letter-spacing: .04em; margin-bottom: var(--sp-3);
+  }
+  .eyebrow.is-danger { color: var(--danger); }
+  .title {
+    font-size: var(--fs-16); font-weight: var(--fw-semi);
+    margin: 0 0 var(--sp-4); line-height: 1.45;
+  }
+  .desc { color: var(--ink-2); margin: 0 0 var(--sp-5); }
+  .meta {
+    margin: 0 0 var(--sp-5); padding: var(--sp-4) 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .row { display: flex; gap: var(--sp-3); padding: var(--sp-1) 0; }
+  .row dt { flex: 0 0 68px; color: var(--ink-3); font-size: var(--fs-13); margin: 0; }
+  .row dd { margin: 0; font-size: var(--fs-13); color: var(--ink); }
+  .row dd.overdue { color: var(--danger); }
+  .actions { display: grid; gap: var(--sp-2); }
+  .btn {
+    height: var(--ctl-h); padding: 0 var(--sp-4);
+    border: 1px solid var(--line-strong); border-radius: var(--r-md);
+    background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: var(--fs-14); font-weight: var(--fw-medium);
+    cursor: pointer; transition: background var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out);
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-sunken); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); }
+  .btn-ghost { border-color: var(--line); color: var(--ink-2); }
+  .btn-block { width: 100%; text-decoration: none; display: inline-flex;
+    align-items: center; justify-content: center; }
+  .confirm { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+  .confirm p { margin: 0 0 var(--sp-3); color: var(--ink-2); font-size: var(--fs-13); }
+  .confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .result { border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+  .result-title {
+    font-size: var(--fs-14); font-weight: var(--fw-semi);
+    color: var(--success); margin-bottom: var(--sp-1);
+  }
+  .result-title.is-error { color: var(--danger); }
+  .result-desc { font-size: var(--fs-13); color: var(--ink-2); margin: 0; }
+  .foot {
+    margin: var(--sp-4) 0 0; text-align: center;
+    font-size: var(--fs-12); color: var(--ink-3);
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="card">
+    {% if error %}
+      <div class="eyebrow is-danger">无法处理</div>
+      <h1 class="title">{{ error_title }}</h1>
+      <p class="desc">{{ error_desc }}</p>
+      <a class="btn btn-ghost btn-block" href="{{ base_url }}">打开任务列表</a>
+    {% else %}
+      <div class="eyebrow">会议任务回执</div>
+      <h1 class="title">{{ task.title }}</h1>
+
+      <dl class="meta">
+        <div class="row"><dt>负责人</dt><dd>{{ task.owner_name }}</dd></div>
+        <div class="row"><dt>截止时间</dt>
+          <dd class="{% if task.is_overdue %}overdue{% endif %}">{{ task.deadline_fmt }}
+            {% if task.is_overdue %}（已逾期 {{ task.days_overdue }} 天）{% endif %}</dd></div>
+        <div class="row"><dt>当前状态</dt><dd>{{ task.status_label }}</dd></div>
+        <div class="row"><dt>来源会议</dt><dd>{{ task.meeting_topic }}</dd></div>
+      </dl>
+
+      <div class="actions" id="actions">
+        <button class="btn btn-primary btn-block" data-act="done">标记完成</button>
+        <button class="btn btn-block" data-act="delay_1d">延后 1 天</button>
+        <button class="btn btn-block" data-act="renegotiate">申请改期</button>
+      </div>
+
+      <div class="confirm" id="confirm" hidden>
+        <p id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button class="btn btn-primary" id="btn-yes">确认</button>
+          <button class="btn btn-ghost" id="btn-no">取消</button>
+        </div>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <div class="result-title" id="result-title"></div>
+        <p class="result-desc" id="result-desc"></p>
+      </div>
+    {% endif %}
+  </div>
+
+  <p class="foot">
+    {% if error %}链接无效或已失效，如需处理请打开任务列表
+    {% else %}链接 {{ expires_at }} 前有效 · 操作后立即作废{% endif %}
+  </p>
+</main>
+
+{% if not error %}
+<script>
+(function () {
+  var TOKEN = {{ token|tojson }};
+  var LABELS = { done: "标记完成", delay_1d: "延后 1 天", renegotiate: "申请改期" };
+  var DESCS = {
+    done: "任务已标记完成，后续提醒已停止。",
+    delay_1d: "截止时间已顺延 1 天，24 小时内不再提醒。",
+    renegotiate: "已转为进行中，并记录了改期申请，会议主持人会看到。"
+  };
+  var pending = null;
+  var actions = document.getElementById("actions");
+  var confirmBox = document.getElementById("confirm");
+  var resultBox = document.getElementById("result");
+  var yes = document.getElementById("btn-yes");
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
+    b.addEventListener("click", function () {
+      pending = b.getAttribute("data-act");
+      document.getElementById("confirm-text").textContent =
+        "确认「" + LABELS[pending] + "」？此操作不可撤销。";
+      actions.hidden = true;
+      confirmBox.hidden = false;
+    });
+  });
+
+  document.getElementById("btn-no").addEventListener("click", function () {
+    pending = null; confirmBox.hidden = true; actions.hidden = false;
+  });
+
+  yes.addEventListener("click", function () {
+    if (!pending) return;
+    yes.disabled = true; yes.textContent = "处理中…";
+    fetch("/api/receipt/" + encodeURIComponent(TOKEN), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: pending })
+    })
+    .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); })
+    .then(function (res) {
+      confirmBox.hidden = true;
+      resultBox.hidden = false;
+      var t = document.getElementById("result-title");
+      var d = document.getElementById("result-desc");
+      if (res.d && res.d.ok) {
+        t.textContent = "已" + (res.d.action_label || LABELS[pending]);
+        t.className = "result-title";
+        d.textContent = DESCS[res.d.action] || "已记录。";
+      } else {
+        t.textContent = "操作未生效";
+        t.className = "result-title is-error";
+        d.textContent = (res.d && res.d.error) || "链接可能已失效，请打开任务列表处理。";
+      }
+    })
+    .catch(function () {
+      confirmBox.hidden = true; resultBox.hidden = false;
+      var t = document.getElementById("result-title");
+      t.textContent = "网络异常"; t.className = "result-title is-error";
+      document.getElementById("result-desc").textContent = "请稍后重试，或直接在任务列表中处理。";
+      yes.disabled = false; yes.textContent = "确认";
+    });
+  });
+})();
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+# ============================================================
+# 会议任务助手 MTT —— 依赖清单
+# 安装：.venv\Scripts\python.exe -m pip install -r requirements.txt
+# 环境：Windows 10/11 + Python 3.10+（开发与验证基线 3.13.12）
+# 审计：.venv\Scripts\python.exe scripts\audit_deps.py
+#       （找出「源码用到但这里没写」的依赖，改依赖后跑一次）
+# ============================================================
+
+# ---------- 运行时必需 ----------
+flask>=3.0
+requests>=2.31
+python-dotenv>=1.0
+waitress>=2.1
+qrcode>=7.0
+# 转写文本简繁归一：whisper 默认输出繁体，会导致人名匹配失败。
+# 未安装时代码自动回退到内置高频字表 core/t2s_fallback.py。
+opencc-python-reimplemented>=0.1.7
+
+# ---------- 本地语音转写（只粘贴文字纪要的话可以不装）----------
+# faster-whisper：本地离线转写引擎。不装则「上传录音」不可用，
+# 粘贴文字纪要的完整流程不受影响；配了 ASR_API_URL 也可走商用 ASR。
+# 首次转写会自动下载模型（small 约 500MB）到 HuggingFace 缓存目录。
+faster-whisper>=1.0
+
+# ---------- 可选增强（默认不装，按需取消注释）----------
+# pywebview：桌面窗口壳（desktop.bat）。不装则用 start.bat 走浏览器，
+#            功能完全相同，只是少一个独立窗口。
+# pywebview>=5.0
+#
+# 以下两个由 core/asr.py 用 _has_module 探测，装了才会出现在引擎列表：
+# funasr              # 阿里 FunASR（中文识别效果好，依赖较重）
+# openai-whisper      # 原版 whisper（比 faster-whisper 慢，作为兜底）
+
+# ---------- 开发 / 测试工具（生产运行不需要）----------
+# pyttsx3 + pywin32：scripts/make_test_audio.py 生成中文测试语音。
+# 仓库已带 tests/samples/asr_test.wav，通常无需再合成。
+# pyttsx3
+# pywin32

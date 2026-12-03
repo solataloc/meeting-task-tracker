@@ -1,0 +1,8 @@
+{"topic":"支付接口周会","held_at":"2026-09-03T10:00","participants":"张三,李四",
+ "task_count":2,
+ "checks":[
+   {"idx":0,"owner_original":"张三","owner_resolved":"张三","owner_confirmed":1,
+    "deadline_expr":"下周三","deadline":"2026-09-09 23:59:59"},
+   {"idx":1,"owner_original":"李四","owner_resolved":"李四","owner_confirmed":1,
+    "deadline_expr":null,"deadline_null":true}
+ ]}

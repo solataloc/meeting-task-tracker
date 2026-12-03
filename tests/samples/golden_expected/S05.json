@@ -1,0 +1,6 @@
+{"topic":"联调周会","held_at":"2026-09-04T10:00",
+ "task_count":1,
+ "checks":[
+   {"idx":0,"owner_original":"张伟","owner_resolved":"张伟","owner_confirmed":1,
+    "deadline_expr":"下周三","deadline":"2026-09-09 23:59:59","confidence":"high"}
+ ]}

@@ -1,0 +1,6 @@
+{"topic":"支付风控会","held_at":"2026-09-03T10:00",
+ "task_count":1,
+ "checks":[
+   {"idx":0,"owner_original":"张三","owner_resolved":"张三","owner_confirmed":1,"deadline_null":true}
+ ],
+ "risk_min":2}

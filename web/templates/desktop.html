@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!-- V17E-PLAIN-WORDING: 设置面板字段标签去英文术语（2026-09-28） -->
+<!-- V17-PLAIN-WORDING: 界面文案改为通俗书面语（2026-09-28 用户要求） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTT 会议任务助手</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#FBFBFC">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/desktop-static/desktop.css?v=20260909">
+</head>
+<body>
+
+<!-- ============ icon 单一来源 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13.5 6 9.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v3M12 18.2v3M21.2 12h-3M5.8 12h-3M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1M18.5 18.5l-2.1-2.1M7.6 7.6L5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M12 5v14M8 19h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6V4.8A1 1 0 0 1 10.5 4h3a1 1 0 0 1 1 1V6M6.5 6.5l.8 13a1 1 0 0 0 1 .9h7.4a1 1 0 0 0 1-.9l.8-13M10 10.5v6M14 10.5v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5V14M12 17v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 11.5L20 4l-5 16-3.5-6.5L4 11.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 3.5L17 11H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ===== 顶栏 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14M8 19h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div class="brand-name">MTT<em>会议任务助手</em></div>
+    </div>
+    <div class="top-search">
+      <svg class="icon icon-16" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="top-q" type="search" placeholder="搜索会议 / 任务" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="top-actions">
+      <button id="btn-reminders" class="icon-btn" type="button" title="提醒中心" aria-label="提醒中心">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span id="reminder-badge" class="badge" hidden></span>
+      </button>
+      <button id="btn-settings" class="icon-btn" type="button" title="设置" aria-label="设置">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#i-gear"/></svg>
+      </button>
+      <button id="btn-top-new" class="btn btn-dark" type="button">
+        <svg class="icon icon-14" aria-hidden="true"><use href="#i-plus"/></svg>新建会议
+      </button>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- ===== 左栏 · 会议列表 ===== -->
+    <aside class="col-meetings">
+      <div class="col-head">
+        <span class="col-title">会议</span>
+        <span id="meeting-count" class="count-pill">0</span>
+      </div>
+      <div id="meeting-list" class="meeting-list"></div>
+      <div class="col-foot">
+        <span id="foot-status" class="muted">加载中…</span>
+      </div>
+    </aside>
+
+    <!-- ===== 主区 ===== -->
+    <main class="main">
+      <!-- 空态 -->
+      <div id="empty-state" class="empty-state" hidden>
+        <svg class="icon icon-36 empty-ico" aria-hidden="true"><use href="#i-notes"/></svg>
+        <h1>还没有会议记录</h1>
+        <p class="muted">粘贴一场会议的逐字稿或纪要，自动提取决策与任务。</p>
+        <button id="btn-empty-new" class="btn btn-dark" type="button">
+          <svg class="icon icon-14" aria-hidden="true"><use href="#i-plus"/></svg>导入第一场会议
+        </button>
+      </div>
+
+      <!-- 新建视图 -->
+      <section id="new-view" class="view-pane" hidden>
+        <div class="pane-head">
+          <button class="btn-link" type="button" data-back-list>
+            <svg class="icon icon-14" aria-hidden="true"><use href="#i-chev"/></svg>返回会议列表
+          </button>
+          <h1>新建会议</h1>
+          <p class="muted">粘贴逐字稿 → 识别决策 / 任务 → 审阅保存</p>
+        </div>
+        <div class="new-grid">
+          <div class="new-left">
+            <label class="field-label" for="raw-text">逐字稿 / 纪要文本 <span class="req">*</span></label>
+            <textarea id="raw-text" class="textarea" rows="20"
+              placeholder="粘贴会议逐字稿或纪要原文。可先填右侧主题与时间，再点“开始识别”。"></textarea>
+            <div class="new-hint muted">
+              <svg class="icon icon-14" aria-hidden="true"><use href="#i-clock"/></svg>
+              时间作为“今天/明天/周五”等相对截止的解析基准
+            </div>
+          </div>
+          <div class="new-right">
+            <label class="field-label" for="in-topic">会议主题 <span class="req">*</span></label>
+            <input id="in-topic" class="input" type="text" placeholder="如：Q3 产品路线评审" autocomplete="off">
+            <label class="field-label" for="in-held">会议时间 <span class="req">*</span></label>
+            <input id="in-held" class="input" type="datetime-local">
+            <label class="field-label" for="in-participants">参会人（可选，逗号分隔）</label>
+            <input id="in-participants" class="input" type="text" placeholder="如：张伟, 李娜" autocomplete="off">
+            <details class="bg-fold">
+              <summary class="field-label" style="cursor:pointer">会议背景（可选，填了能让识别更准）</summary>
+              <label class="field-label" for="in-bg-topic">中心主题</label>
+              <input id="in-bg-topic" class="input" type="text" placeholder="这次会议围绕什么展开" autocomplete="off">
+              <label class="field-label" for="in-bg-directions">讨论方向（每行一个）</label>
+              <textarea id="in-bg-directions" class="textarea" rows="2" placeholder="如：&#10;Q3 路线取舍&#10;资源缺口"></textarea>
+              <label class="field-label" for="in-bg-logic">梳理要求</label>
+              <textarea id="in-bg-logic" class="textarea" rows="2" placeholder="希望按什么逻辑整理，如：按决议/待办/风险归类"></textarea>
+            </details>
+            <button id="btn-extract" class="btn btn-dark btn-block" type="button">
+              <svg class="icon icon-14" aria-hidden="true"><use href="#i-send"/></svg>开始识别
+            </button>
+            <button id="btn-sample" class="btn-link" type="button">填入一段示例纪要</button>
+            <p id="extract-note" class="muted note" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 会议详情 -->
+      <section id="detail-view" class="view-pane" hidden>
+        <div class="meeting-head">
+          <div class="mh-main">
+            <div class="mh-topic-row">
+              <h1 id="d-topic"></h1>
+              <span id="d-llm" class="tag" hidden></span>
+            </div>
+            <div class="mh-meta muted">
+              <span id="d-held"></span>
+              <span class="dot-sep"></span>
+              <span id="d-source" class="tag tag-ghost" hidden></span>
+            </div>
+          </div>
+          <div class="mh-actions">
+            <button id="btn-del-meeting" class="icon-btn danger-ghost" type="button" title="删除会议" aria-label="删除会议">
+              <svg class="icon icon-16" aria-hidden="true"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="tabs" id="detail-tabs">
+          <button class="tab is-active" type="button" data-tab="notes">产出<em id="tab-c-notes" class="tab-c"></em></button>
+          <button class="tab" type="button" data-tab="tasks">任务<em id="tab-c-tasks" class="tab-c"></em></button>
+          <button class="tab" type="button" data-tab="minutes">纪要</button>
+          <button class="tab" type="button" data-tab="raw">原文</button>
+        </nav>
+
+        <div id="tab-notes" class="tab-pane is-active"></div>
+        <div id="tab-tasks" class="tab-pane" hidden></div>
+        <div id="tab-minutes" class="tab-pane" hidden></div>
+        <div id="tab-raw" class="tab-pane" hidden></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ===== 识别结果确认浮层 ===== -->
+<div id="dlg-confirm" class="overlay" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h2>识别结果审阅</h2>
+        <p id="cf-note" class="muted"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close="dlg-confirm" aria-label="关闭">
+        <svg class="icon icon-18" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="cf-sec-head">
+        <span>任务候选</span><span id="cf-sel" class="muted"></span>
+      </div>
+      <div id="cf-tasks" class="cf-tasks"></div>
+      <div id="cf-extras"></div>
+    </div>
+    <div class="modal-foot">
+      <button id="cf-cancel" class="btn" type="button">放弃全部</button>
+      <button id="cf-ok" class="btn btn-dark" type="button">确认保存 <em id="cf-count"></em></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 提醒中心浮层 ===== -->
+<div id="dlg-reminders" class="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h2>提醒中心</h2>
+        <p id="rm-status" class="muted"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close="dlg-reminders" aria-label="关闭">
+        <svg class="icon icon-18" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="rm-actions">
+        <button id="btn-scan" class="btn btn-dark" type="button">
+          <svg class="icon icon-14" aria-hidden="true"><use href="#i-bell"/></svg>立即扫描并推送提醒
+        </button>
+        <span id="scan-result" class="muted note"></span>
+      </div>
+      <section class="rm-sec">
+        <h3 class="rm-sec-title is-danger">已逾期</h3>
+        <div id="rm-overdue" class="rm-list"></div>
+      </section>
+      <section class="rm-sec">
+        <h3 class="rm-sec-title">今日到期</h3>
+        <div id="rm-due" class="rm-list"></div>
+      </section>
+    </div>
+    <div class="modal-foot">
+      <span class="muted" id="rm-foot"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 设置浮层 ===== -->
+<div id="dlg-settings" class="overlay" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h2>设置</h2>
+        <p id="st-status" class="muted"></p>
+      </div>
+      <button class="icon-btn" type="button" data-close="dlg-settings" aria-label="关闭">
+        <svg class="icon icon-18" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="st-public-warn" class="warn-strip" hidden>
+        <svg class="icon icon-16" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div>
+          <strong>回执链接仍是本机地址，外部人员打不开</strong>
+          <p>在项目根目录 <code>.env</code> 中配置 <code>PUBLIC_BASE=http://&lt;局域网IP或域名&gt;:8765</code> 并重启服务后，企微群成员与邮件收件人才能打开任务链接。</p>
+        </div>
+      </div>
+
+      <h3 class="set-sec">企微群机器人 Webhook</h3>
+      <p class="muted set-desc">群里「设置 → 群机器人 → 自定义」复制地址。仅推送，无法 @ 具体成员。</p>
+      <input id="set-webhook" class="input" type="text" placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=…" autocomplete="off">
+
+      <h3 class="set-sec">企微自建应用（可按成员精准 @）</h3>
+      <div class="set-row">
+        <input id="set-corp" class="input" type="text" placeholder="Corp ID" autocomplete="off">
+        <input id="set-agent" class="input" type="text" placeholder="Agent ID" autocomplete="off">
+      </div>
+      <input id="set-secret" class="input" type="password" placeholder="Secret" autocomplete="off">
+      <p class="muted set-desc">收件人 UserId（多个用 | 分隔，留空则发给全员）：<input id="set-to-user" class="input" type="text" placeholder="如 WangXiaoMing | LiSi" autocomplete="off"></p>
+
+      <h3 class="set-sec">邮件提醒</h3>
+      <input id="set-email" class="input" type="text" placeholder="SMTP 主机:端口|账号|授权码（如 smtp.qq.com:465｜a@b.com｜authcode）" autocomplete="off">
+      <input id="set-email-to" class="input" type="text" placeholder="默认收件邮箱（成员没绑定邮箱时发到这里，留空就发给自己）" autocomplete="off">
+
+      <h3 class="set-sec">成员绑定（用于 @ 提醒与邮件直达）</h3>
+      <p class="muted set-desc">给成员绑定企微 UserId 与邮箱；改动自动保存。</p>
+      <div id="set-users" class="set-users"></div>
+
+      <h3 class="set-sec">每日自动提醒时段</h3>
+      <div class="set-row narrow">
+        <input id="set-hour" class="input" type="number" min="0" max="23" step="1"> 时
+        <span class="muted">（每天自动扫描一次；错过时刻开机后会自动补跑）</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-test-ch" class="btn" type="button">发送测试消息</button>
+      <span class="spacer"></span>
+      <button id="btn-save-set" class="btn btn-dark" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-host" class="toast-host" aria-live="polite"></div>
+
+<script src="/desktop-static/desktop.js?v=20260909"></script>
+</body>
+</html>
